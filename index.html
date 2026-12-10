@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mundo Serpiente</title>
+  <meta name="description" content="Una web sobre serpientes: especies con fotos, curiosidades, mitos, quiz y un minijuego.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== PANTALLA DE CARGA ===== -->
+  <div id="cargador" class="cargador" aria-hidden="true">
+    <svg viewBox="0 0 200 60">
+      <path d="M10 30 C 40 0, 60 60, 90 30 S 140 0, 170 30" />
+      <circle cx="178" cy="30" r="8" />
+    </svg>
+    <p>Despertando a las serpientes…</p>
+  </div>
+
+  <!-- Barra de progreso de scroll -->
+  <div id="progreso" class="progreso"></div>
+
+  <!-- ===== NAVEGACIÓN ===== -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="logo">🐍 Mundo<span>Serpiente</span></a>
+    <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+    <nav class="nav-links">
+      <a href="#sobre">Sobre ellas</a>
+      <a href="#especies">Especies</a>
+      <a href="#tamanos">Tamaños</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#juego">Juego</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO CON COBRA ANIMADA ===== -->
+  <section id="inicio" class="hero">
+    <div class="hojas" aria-hidden="true"></div>
+
+    <div class="hero-text">
+      <p class="eyebrow aparece" style="--d:.1s">Más de 3.900 especies en el planeta</p>
+      <h1 class="aparece" style="--d:.25s">El fascinante mundo de las <em>serpientes</em></h1>
+      <p class="lead aparece" style="--d:.4s">Sin patas, sin párpados y sin oídos externos… y aun así son de los cazadores más exitosos de la Tierra. Descubre por qué.</p>
+      <div class="hero-botones aparece" style="--d:.55s">
+        <a href="#especies" class="btn">Explorar especies</a>
+        <a href="#juego" class="btn btn-borde">Jugar 🎮</a>
+      </div>
+      <p class="pista aparece" style="--d:.7s">👆 Toca la cobra… si te atreves</p>
+    </div>
+
+    <div class="cobra-wrap">
+      <span id="siseo" class="siseo">¡Sssss!</span>
+      <svg id="cobra" class="cobra" viewBox="0 0 400 460" role="img" aria-label="Cobra animada">
+        <defs>
+          <linearGradient id="gCuerpo" x1="0" x2="1">
+            <stop offset="0" stop-color="#26300f"/>
+            <stop offset=".5" stop-color="#5d6b24"/>
+            <stop offset="1" stop-color="#26300f"/>
+          </linearGradient>
+          <radialGradient id="gCapucha" cx=".5" cy=".45" r=".6">
+            <stop offset="0" stop-color="#6f7f2c"/>
+            <stop offset="1" stop-color="#2b3511"/>
+          </radialGradient>
+          <linearGradient id="gVientre" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e9dc9c"/>
+            <stop offset="1" stop-color="#b9a55a"/>
+          </linearGradient>
+          <radialGradient id="gOjo" cx=".4" cy=".35" r=".7">
+            <stop offset="0" stop-color="#ffe680"/>
+            <stop offset="1" stop-color="#d08a12"/>
+          </radialGradient>
+          <pattern id="pEscamas" width="14" height="10" patternUnits="userSpaceOnUse">
+            <path d="M0 10 Q7 0 14 10" fill="none" stroke="#00000055" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+
+        <!-- sombra -->
+        <ellipse class="sombra" cx="200" cy="440" rx="165" ry="14" fill="#00000066"/>
+
+        <g class="cobra-mira">
+          <g class="cobra-balanceo">
+            <g class="cobra-ataque">
+              <!-- cuello -->
+              <path d="M168 400 C 160 340, 172 300, 178 262 L 222 262 C 228 300, 240 340, 232 400 Z" fill="url(#gCuerpo)"/>
+              <path d="M168 400 C 160 340, 172 300, 178 262 L 222 262 C 228 300, 240 340, 232 400 Z" fill="url(#pEscamas)"/>
+              <path d="M186 400 C 183 340, 190 300, 192 265 L 208 265 C 210 300, 217 340, 214 400 Z" fill="url(#gVientre)" opacity=".85"/>
+
+              <!-- capucha -->
+              <g class="capucha">
+                <path d="M200 92 C 148 98, 90 148, 88 204 C 86 256, 140 290, 180 300 L 220 300 C 260 290, 314 256, 312 204 C 310 148, 252 98, 200 92 Z" fill="url(#gCapucha)"/>
+                <path d="M200 92 C 148 98, 90 148, 88 204 C 86 256, 140 290, 180 300 L 220 300 C 260 290, 314 256, 312 204 C 310 148, 252 98, 200 92 Z" fill="url(#pEscamas)"/>
+                <!-- parte interior clara con bandas -->
+                <path d="M200 130 C 165 135, 130 170, 130 210 C 130 248, 165 278, 188 292 L 212 292 C 235 278, 270 248, 270 210 C 270 170, 235 135, 200 130 Z" fill="url(#gVientre)"/>
+                <g stroke="#7d6a2b" stroke-width="2" opacity=".55" fill="none">
+                  <path d="M140 180 Q200 168 260 180"/>
+                  <path d="M133 205 Q200 194 267 205"/>
+                  <path d="M136 230 Q200 220 264 230"/>
+                  <path d="M150 255 Q200 246 250 255"/>
+                  <path d="M170 278 Q200 271 230 278"/>
+                </g>
+                <!-- manchas oscuras laterales -->
+                <ellipse cx="150" cy="215" rx="10" ry="16" fill="#2b3511" opacity=".8"/>
+                <ellipse cx="250" cy="215" rx="10" ry="16" fill="#2b3511" opacity=".8"/>
+              </g>
+
+              <!-- lengua (detrás de la cabeza para que salga de la boca) -->
+              <g class="lengua">
+                <path d="M200 136 L200 170 M200 170 L191 184 M200 170 L209 184" stroke="#e0445a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- cabeza -->
+              <g class="cabeza">
+                <path d="M200 58 C 168 58, 156 84, 162 110 C 167 130, 184 142, 200 142 C 216 142, 233 130, 238 110 C 244 84, 232 58, 200 58 Z" fill="url(#gCapucha)"/>
+                <path d="M200 58 C 168 58, 156 84, 162 110 C 167 130, 184 142, 200 142 C 216 142, 233 130, 238 110 C 244 84, 232 58, 200 58 Z" fill="url(#pEscamas)" opacity=".6"/>
+                <!-- placas de la cabeza -->
+                <path d="M186 70 Q200 64 214 70 L210 88 Q200 92 190 88 Z" fill="#00000025"/>
+                <!-- ojos -->
+                <g class="ojo">
+                  <circle cx="179" cy="100" r="9" fill="url(#gOjo)" stroke="#1a1f0a" stroke-width="2"/>
+                  <ellipse class="pupila" cx="179" cy="100" rx="1.8" ry="7" fill="#0b0b0b"/>
+                  <circle cx="176" cy="96" r="2" fill="#fff" opacity=".8"/>
+                </g>
+                <g class="ojo">
+                  <circle cx="221" cy="100" r="9" fill="url(#gOjo)" stroke="#1a1f0a" stroke-width="2"/>
+                  <ellipse class="pupila" cx="221" cy="100" rx="1.8" ry="7" fill="#0b0b0b"/>
+                  <circle cx="218" cy="96" r="2" fill="#fff" opacity=".8"/>
+                </g>
+                <!-- fosas nasales y boca -->
+                <circle cx="193" cy="124" r="1.8" fill="#111"/>
+                <circle cx="207" cy="124" r="1.8" fill="#111"/>
+                <path d="M184 133 Q200 140 216 133" stroke="#1a1f0a" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- cuerpo enrollado (delante del cuello) -->
+        <g class="espiral">
+          <ellipse cx="200" cy="420" rx="160" ry="30" fill="url(#gCuerpo)"/>
+          <ellipse cx="200" cy="420" rx="160" ry="30" fill="url(#pEscamas)"/>
+          <ellipse cx="200" cy="398" rx="125" ry="24" fill="url(#gCuerpo)" stroke="#1a1f0a" stroke-width="1.5"/>
+          <ellipse cx="200" cy="398" rx="125" ry="24" fill="url(#pEscamas)"/>
+          <path d="M120 412 Q200 432 280 412" stroke="#e9dc9c" stroke-width="3" fill="none" opacity=".35"/>
+          <!-- cola -->
+          <path class="cola" d="M340 418 C 370 410, 380 390, 368 376" stroke="#3a4517" stroke-width="10" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <a href="#sobre" class="scroll-abajo" aria-label="Bajar"><span></span></a>
+  </section>
+
+  <!-- ===== CIFRAS ===== -->
+  <section class="cifras">
+    <div class="cifra revelar" style="--i:0"><strong data-contar="3900">0</strong><span>especies conocidas</span></div>
+    <div class="cifra revelar" style="--i:1"><strong data-contar="600">0</strong><span>son venenosas</span></div>
+    <div class="cifra revelar" style="--i:2"><strong data-contar="7" data-sufijo=" m">0</strong><span>la más larga</span></div>
+    <div class="cifra revelar" style="--i:3"><strong data-contar="10" data-sufijo=" cm">0</strong><span>la más pequeña</span></div>
+  </section>
+
+  <!-- ===== SOBRE ELLAS ===== -->
+  <section id="sobre" class="section">
+    <p class="eyebrow centro">Anatomía</p>
+    <h2 class="revelar">¿Qué es una serpiente?</h2>
+    <div class="grid-3">
+      <article class="info-card revelar" style="--i:0">
+        <span class="icon">🦴</span>
+        <h3>Hasta 400 vértebras</h3>
+        <p>Su columna es extremadamente flexible: los humanos tenemos 33 vértebras, algunas serpientes superan las 400.</p>
+      </article>
+      <article class="info-card revelar" style="--i:1">
+        <span class="icon">👅</span>
+        <h3>Huelen con la lengua</h3>
+        <p>La lengua bífida capta partículas del aire y las lleva al órgano de Jacobson, que interpreta los olores… y hasta la dirección de donde vienen.</p>
+      </article>
+      <article class="info-card revelar" style="--i:2">
+        <span class="icon">🔥</span>
+        <h3>Ven el calor</h3>
+        <p>Pitones, boas y víboras tienen fosetas que detectan la radiación infrarroja de sus presas en plena oscuridad.</p>
+      </article>
+      <article class="info-card revelar" style="--i:3">
+        <span class="icon">🍽️</span>
+        <h3>Mandíbula elástica</h3>
+        <p>Sus mandíbulas no están fusionadas: pueden tragar presas mucho más anchas que su propia cabeza.</p>
+      </article>
+      <article class="info-card revelar" style="--i:4">
+        <span class="icon">👁️</span>
+        <h3>Sin párpados</h3>
+        <p>Una escama transparente, llamada anteojo, protege sus ojos. Por eso parece que nunca parpadean.</p>
+      </article>
+      <article class="info-card revelar" style="--i:5">
+        <span class="icon">🌡️</span>
+        <h3>Sangre fría</h3>
+        <p>Son ectotermas: dependen del sol y del entorno para regular su temperatura corporal.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== ESPECIES ===== -->
+  <section id="especies" class="section section-alt">
+    <p class="eyebrow centro">Galería</p>
+    <h2 class="revelar">Especies destacadas</h2>
+    <div class="controles revelar">
+      <input id="buscador" type="search" placeholder="🔍 Buscar especie…" aria-label="Buscar especie">
+      <div class="filtros">
+        <button class="filtro activo" data-filtro="todas">Todas</button>
+        <button class="filtro" data-filtro="venenosa">Venenosas</button>
+        <button class="filtro" data-filtro="constrictora">Constrictoras</button>
+        <button class="filtro" data-filtro="inofensiva">Inofensivas</button>
+      </div>
+    </div>
+    <!-- Las tarjetas se generan desde script.js -->
+    <div id="lista-especies" class="grid-especies"></div>
+    <p id="sin-resultados" class="sin-resultados" hidden>No hay serpientes con ese nombre 🐍</p>
+    <p class="creditos">Fotos cargadas de Wikipedia / Wikimedia Commons. Toca una tarjeta para ver más.</p>
+  </section>
+
+  <!-- ===== MODAL DE ESPECIE ===== -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-fondo" data-cerrar></div>
+    <article class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modal-nombre">
+      <button class="modal-cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      <div class="modal-foto"><img id="modal-img" alt=""></div>
+      <div class="modal-info">
+        <span id="modal-etiqueta" class="etiqueta"></span>
+        <h3 id="modal-nombre"></h3>
+        <p id="modal-cientifico" class="cientifico"></p>
+        <p id="modal-desc"></p>
+        <ul class="modal-datos">
+          <li><span>📏 Longitud</span><strong id="modal-largo"></strong></li>
+          <li><span>🌍 Hábitat</span><strong id="modal-zona"></strong></li>
+          <li><span>🍽️ Dieta</span><strong id="modal-dieta"></strong></li>
+        </ul>
+        <div class="peligro">
+          <span>Peligrosidad</span>
+          <div class="peligro-barra"><div id="modal-peligro"></div></div>
+        </div>
+        <a id="modal-wiki" class="enlace" target="_blank" rel="noopener">Leer más en Wikipedia →</a>
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== COMPARADOR DE TAMAÑOS ===== -->
+  <section id="tamanos" class="section">
+    <p class="eyebrow centro">Comparativa</p>
+    <h2 class="revelar">¿Cuánto miden?</h2>
+    <p class="subtitulo revelar">Longitud máxima aproximada comparada con una persona de 1,75 m.</p>
+    <div id="barras" class="barras"></div>
+  </section>
+
+  <!-- ===== CICLO DE VIDA ===== -->
+  <section class="section section-alt">
+    <p class="eyebrow centro">Ciclo de vida</p>
+    <h2 class="revelar">De huevo a cazadora</h2>
+    <ol class="linea-tiempo">
+      <li class="revelar" style="--i:0"><span class="paso">🥚</span><h3>Huevo o cría viva</h3><p>La mayoría pone huevos, pero boas y muchas víboras dan a luz crías vivas.</p></li>
+      <li class="revelar" style="--i:1"><span class="paso">🐣</span><h3>Eclosión</h3><p>Las crías rompen el huevo con un "diente de huevo" y son independientes desde el primer día.</p></li>
+      <li class="revelar" style="--i:2"><span class="paso">🧥</span><h3>Muda</h3><p>Crecen toda la vida y cambian la piel entera varias veces al año.</p></li>
+      <li class="revelar" style="--i:3"><span class="paso">🐍</span><h3>Adulta</h3><p>Según la especie, pueden vivir de 10 a más de 30 años.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===== MITOS ===== -->
+  <section id="mitos" class="section">
+    <p class="eyebrow centro">Mito o realidad</p>
+    <h2 class="revelar">Mitos sobre serpientes</h2>
+    <p class="subtitulo revelar">Toca cada tarjeta para descubrir la verdad.</p>
+    <div class="grid-mitos">
+      <button class="mito revelar" style="--i:0"><div class="mito-inner"><div class="mito-cara frente"><span>❓</span>"Las serpientes son viscosas"</div><div class="mito-cara detras"><strong>FALSO</strong>Su piel es seca y suave, cubierta de escamas de queratina.</div></div></button>
+      <button class="mito revelar" style="--i:1"><div class="mito-inner"><div class="mito-cara frente"><span>❓</span>"Todas las serpientes son venenosas"</div><div class="mito-cara detras"><strong>FALSO</strong>Solo unas 600 de las más de 3.900 especies tienen veneno peligroso.</div></div></button>
+      <button class="mito revelar" style="--i:2"><div class="mito-inner"><div class="mito-cara frente"><span>❓</span>"Les gusta la música del encantador"</div><div class="mito-cara detras"><strong>FALSO</strong>Apenas oyen el aire: siguen el movimiento de la flauta, no la música.</div></div></button>
+      <button class="mito revelar" style="--i:3"><div class="mito-inner"><div class="mito-cara frente"><span>❓</span>"Atacan a las personas sin motivo"</div><div class="mito-cara detras"><strong>FALSO</strong>Prefieren huir. Muerden cuando se sienten acorraladas o pisadas.</div></div></button>
+    </div>
+  </section>
+
+  <!-- ===== DATO CURIOSO ===== -->
+  <section id="curiosidades" class="section section-alt">
+    <h2 class="revelar">Dato curioso</h2>
+    <div class="dato-box revelar">
+      <p id="dato">Pulsa el botón para descubrir un dato sobre serpientes.</p>
+      <button id="btn-dato" class="btn">Otro dato 🐍</button>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz" class="section">
+    <p class="eyebrow centro">Ponte a prueba</p>
+    <h2 class="revelar">¿Cuánto sabes?</h2>
+    <div class="quiz-box revelar">
+      <div class="quiz-barra"><div id="quiz-avance"></div></div>
+      <p id="quiz-progreso" class="eyebrow"></p>
+      <h3 id="quiz-pregunta"></h3>
+      <div id="quiz-opciones" class="quiz-opciones"></div>
+      <p id="quiz-resultado"></p>
+      <button id="quiz-siguiente" class="btn" hidden>Siguiente</button>
+    </div>
+  </section>
+
+  <!-- ===== MINIJUEGO ===== -->
+  <section id="juego" class="section section-alt">
+    <p class="eyebrow centro">Minijuego</p>
+    <h2 class="revelar">Caza ratones</h2>
+    <p class="subtitulo revelar">Usa las flechas (o desliza el dedo) para guiar a tu serpiente. ¡No te muerdas la cola!</p>
+    <div class="juego-box revelar">
+      <div class="juego-marcador">
+        <span>Puntos: <strong id="puntos">0</strong></span>
+        <span>Récord: <strong id="record">0</strong></span>
+      </div>
+      <div class="juego-lienzo">
+        <canvas id="lienzo" width="400" height="400"></canvas>
+        <div id="juego-overlay" class="juego-overlay">
+          <p id="juego-mensaje">¿Lista tu serpiente?</p>
+          <button id="btn-jugar" class="btn">Jugar ▶</button>
+        </div>
+      </div>
+      <div class="juego-flechas">
+        <button data-dir="arriba" aria-label="Arriba">▲</button>
+        <button data-dir="izquierda" aria-label="Izquierda">◀</button>
+        <button data-dir="abajo" aria-label="Abajo">▼</button>
+        <button data-dir="derecha" aria-label="Derecha">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEGURIDAD ===== -->
+  <section class="section">
+    <p class="eyebrow centro">Consejos</p>
+    <h2 class="revelar">¿Y si me encuentro una?</h2>
+    <div class="grid-3">
+      <article class="info-card consejo revelar" style="--i:0"><span class="icon">🧍</span><h3>Mantén la calma</h3><p>Quédate quieto y aléjate despacio. Déjale espacio para que se vaya.</p></article>
+      <article class="info-card consejo revelar" style="--i:1"><span class="icon">🚫</span><h3>No la toques</h3><p>Nunca intentes cogerla ni matarla: es cuando ocurren la mayoría de mordeduras.</p></article>
+      <article class="info-card consejo revelar" style="--i:2"><span class="icon">🚑</span><h3>Si te muerde</h3><p>Llama a emergencias, inmoviliza la zona y no hagas cortes ni intentes chupar el veneno.</p></article>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section id="contacto" class="section section-alt">
+    <h2 class="revelar">Contacto</h2>
+    <form id="form-contacto" class="form revelar">
+      <input type="text" name="nombre" placeholder="Tu nombre" required>
+      <input type="email" name="email" placeholder="Tu email" required>
+      <textarea name="mensaje" rows="4" placeholder="¿Cuál es tu serpiente favorita?" required></textarea>
+      <button type="submit" class="btn">Enviar</button>
+      <p id="form-ok" class="form-ok" hidden>¡Gracias! Mensaje recibido 🐍</p>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>Hecho con ❤️ por <strong>Fran Ruíz Molina</strong> · Proyecto de portafolio · <span id="anio"></span></p>
+    <p class="creditos">Fotos: Wikipedia / Wikimedia Commons (cada foto enlaza a su artículo).</p>
+  </footer>
+
+  <button id="arriba" class="btn-arriba" aria-label="Volver arriba">↑</button>
+
+  <script src="script.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>
